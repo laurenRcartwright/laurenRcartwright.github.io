@@ -9,7 +9,7 @@ A plain HTML site, hosted free on GitHub Pages. No build step.
 
 ## Before launch
 - Replace every [bracketed] placeholder and [Draft] label
-- Add resume.pdf to this folder (the header button links to it)
+- The header button is "Contact me" (resumes are tailored per role, so there is no resume download)
 - In contact.html, replace YOUR_EMAIL with your public email address
 - Add photos to an images/ folder and swap them in for the placeholder boxes
 
