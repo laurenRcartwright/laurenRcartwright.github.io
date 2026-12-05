@@ -11,7 +11,6 @@ A plain HTML site, hosted free on GitHub Pages. No build step.
 ## Before launch
 - Replace every [bracketed] placeholder and [Draft] label
 - The header button is "Contact me" (resumes are tailored per role, so there is no resume download)
-- In contact.html, replace YOUR_EMAIL with your public email address
 - Add photos to an images/ folder and swap them in for the placeholder boxes (award photos, colleague photos, video stills, design images)
 - Each page has a colleague quote: replace [Name], [Title, Company] and the quote text
 
