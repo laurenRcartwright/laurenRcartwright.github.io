@@ -20,6 +20,28 @@ const KB=[
  {q:"Where are you based?",k:["where","based","location","remote","atlanta","relocate"],a:"I'm based in Atlanta and open to internal communications and change leadership roles, remote or in Atlanta."},
  {q:"How can I reach you?",k:["contact","reach","email","hire","talk","linkedin","interview"],a:"I'd love to hear from you. <a href=\"contact.html\">Get in touch here</a> or find me on <a href=\"https://www.linkedin.com/in/laurenrcartwright\">LinkedIn</a>."}
 ];
+// project-specific questions on case study pages (verified facts only)
+const PAGE_KB={
+ networks:[
+  {q:"What was your role here?",k:["role","your part","you do here","responsib","own"],a:"As Employee Experience & Network Strategy Manager, I owned the change management approach for turning our employee groups into global Inclusion Networks. I worked with HR, Legal and IT and guided 100+ volunteer leaders through new governance, platforms, roles and ways of working."},
+  {q:"What changed as a result?",k:["result","outcome","impact","changed","numbers"],a:"In 2025 every network re-chartered under the 4C framework, new sponsors were onboarded in under a month, five networks went global under a three-tier governance model and the We Belong community launched worldwide."},
+  {q:"How did you support network leaders?",k:["leader","chair","sponsor","summit","toolkit","onboard"],a:"I built onboarding, summits and toolkits for 19 network chairs and 17 executive sponsors, and managed a $250,000 budget to support them."}],
+ frontline:[
+  {q:"What was your role here?",k:["role","your part","you do here","responsib","own","led"],a:"I led Global Inclusion Week end to end, from stakeholder and project management to global communications and our agency partnership."},
+  {q:"How did you reach the frontline?",k:["frontline","plant","site","pilot","manufactur"],a:"We started with a pilot at eight plants, learned what worked for people on the floor and expanded to 45 sites."},
+  {q:"What were the results?",k:["result","outcome","impact","numbers","satisfaction","engagement"],a:"The program reached 10,000+ employees in 56 countries with 96% satisfaction, and frontline engagement grew 1,900% year over year. In 2025, Little Acts of Care added 18 virtual events and 30+ office activations, with participation up 150% from 2024."}],
+ purpose:[
+  {q:"What was your role here?",k:["role","your part","you do here","responsib","own"],a:"As Internal Global Communication Specialist, I wrote CEO communications introducing Better Care for a Better World and produced #MyKCStory features that showed what the purpose meant to employees."},
+  {q:"How far did it reach?",k:["reach","result","impact","numbers","sentiment","employees"],a:"The launch reached 40,000+ employees with 90%+ positive sentiment for transparency and visibility. It took 400+ multilingual assets and supported 3,500+ leader-led sessions."},
+  {q:"Can I see the work?",k:["see","sample","example","show","portfolio"],a:"These pieces were internal, so I share them on request. <a href=\"contact.html\">Send me a note</a> and I'll walk you through them."}],
+ innovation:[
+  {q:"What was your role here?",k:["role","your part","you do here","responsib","own"],a:"I led communications for the global innovation challenge and co-developed the Free Cash Flow program, which was sponsored by our Treasurer."},
+  {q:"What were the results?",k:["result","outcome","impact","numbers","solution","cost"],a:"Employees submitted 85 solutions with over $200 million in potential cost benefit. We reached 1,500+ employees, and the training was rated 4.75 out of 5."},
+  {q:"How did you make finance simple?",k:["plain","simple","finance","jargon","training","glossary","spanish"],a:"I turned financial concepts into plain language: leader cascade tools, a glossary, FAQs, a training deck and virtual training in English and Spanish."}]
+};
+const pageKey=(location.pathname.match(/case-study-(\w+)/)||[])[1];
+const projQs=PAGE_KB[pageKey]||null;
+if(projQs)KB.unshift(...projQs);
 const chat=document.getElementById('chat'),body=document.getElementById('chatBody'),chips=document.getElementById('chips'),cin=document.getElementById('chatIn');
 let greeted=false;
 function add(t,who){const d=document.createElement('div');d.className='msg '+who;d.innerHTML=t;body.appendChild(d);body.scrollTop=body.scrollHeight}
@@ -29,8 +51,8 @@ function answer(q){const l=q.toLowerCase();let best=null,score=0;
  KB.forEach(e=>{const s=e.k.filter(k=>l.includes(k)).length;if(s>score){score=s;best=e}});
  return best?best.a:"Good question. That one's best answered by me directly, so <a href=\"contact.html\">drop me a note</a> and I'll get back to you."}
 function ask(q){add(q,'me');reply(answer(q))}
-KB.slice(0,4).forEach(e=>{const b=document.createElement('button');b.type='button';b.textContent=e.q;b.onclick=()=>ask(e.q);chips.appendChild(b)});
-document.getElementById('chatFab').onclick=()=>{chat.classList.toggle('open');if(!greeted){greeted=true;reply("Hi, I'm AI Lauren. Ask me about my work, how I approach communications or what I'm great at.")}setTimeout(()=>cin.focus(),300)};
+(projQs?[...projQs,KB.find(e=>e.q==='How can I reach you?')]:KB.slice(0,4)).forEach(e=>{const b=document.createElement('button');b.type='button';b.textContent=e.q;b.onclick=()=>ask(e.q);chips.appendChild(b)});
+document.getElementById('chatFab').onclick=()=>{chat.classList.toggle('open');if(!greeted){greeted=true;reply(projQs?"Hi, I'm AI Lauren. Ask me about this project, or anything about my work.":"Hi, I'm AI Lauren. Ask me about my work, how I approach communications or what I'm great at.")}setTimeout(()=>cin.focus(),300)};
 document.getElementById('chatClose').onclick=()=>chat.classList.remove('open');
 document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();const q=cin.value.trim();if(!q)return;cin.value='';ask(q)};
 // case study stats: count up, pop in and draw a lime bar when scrolled into view
@@ -47,4 +69,40 @@ document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();const q=cin.
  nums.forEach(p=>{p.textContent=p.dataset.final.replace(/\d[\d,]*(\.\d+)?/g,'0')});
  const box=nums[0].closest('section')||document.body;
  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();box.classList.add('stats-on');nums.forEach(run)}}),{threshold:.35}).observe(box);
+})();
+
+// work samples: open full screen, swipe or arrow through
+(function(){
+ const h=[...document.querySelectorAll('h2')].find(x=>x.textContent.trim()==='Work samples');if(!h)return;
+ const sec=h.closest('section');const imgs=[...sec.querySelectorAll('figure img')];if(!imgs.length)return;
+ const lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Work sample viewer');
+ lb.innerHTML='<button class="lb-x" aria-label="Close">&times;</button><button class="lb-nav lb-prev" aria-label="Previous sample">&#8249;</button><figure class="lb-fig"><img alt=""><figcaption><span class="lb-n"></span><span class="lb-c"></span></figcaption></figure><button class="lb-nav lb-next" aria-label="Next sample">&#8250;</button>';
+ document.body.appendChild(lb);
+ const im=lb.querySelector('img'),cap=lb.querySelector('.lb-c'),n=lb.querySelector('.lb-n');let i=0,last=null;
+ function show(k){i=(k+imgs.length)%imgs.length;const src=imgs[i];im.classList.remove('on');
+  im.src=src.currentSrc||src.src;im.alt=src.alt;const fc=src.closest('figure').querySelector('figcaption');cap.textContent=fc?fc.textContent:'';n.textContent=(i+1)+' / '+imgs.length;
+  requestAnimationFrame(()=>im.classList.add('on'))}
+ function open(k){last=document.activeElement;show(k);lb.classList.add('open');document.documentElement.style.overflow='hidden';lb.querySelector('.lb-x').focus()}
+ function close(){lb.classList.remove('open');document.documentElement.style.overflow='';last&&last.focus()}
+ const one=imgs.length<2;lb.classList.toggle('single',one);
+ imgs.forEach((img,k)=>{img.classList.add('zoomable');img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','View larger: '+img.alt);
+  img.onclick=()=>open(k);img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(k)}}});
+ lb.querySelector('.lb-x').onclick=close;lb.querySelector('.lb-prev').onclick=()=>show(i-1);lb.querySelector('.lb-next').onclick=()=>show(i+1);
+ lb.onclick=e=>{if(e.target===lb)close()};
+ addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+ let x0=null;lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+ lb.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(i+(dx<0?1:-1));x0=null});
+})();
+// "What I did" timeline: draws itself and lights each step as you scroll
+(function(){
+ const h=[...document.querySelectorAll('h2')].find(x=>x.textContent.trim()==='What I did');if(!h)return;
+ const list=h.closest('section').querySelector('div[style*="flex-direction: column"]');if(!list)return;
+ const steps=[...list.children].filter(d=>d.querySelector('p'));if(steps.length<2)return;
+ list.classList.add('timeline');const track=document.createElement('div');track.className='tl-track';track.innerHTML='<i></i>';list.prepend(track);
+ const badges=steps.map(st=>{st.classList.add('tl-step');const b=st.querySelector('p');b.classList.add('tl-num');return b});
+ function layout(){const lt=list.getBoundingClientRect().top;const f=badges[0].getBoundingClientRect(),l=badges[badges.length-1].getBoundingClientRect();
+  track.style.top=(f.top-lt+f.height/2)+'px';track.style.height=(l.top-f.top)+'px';track.style.left=(f.left-list.getBoundingClientRect().left+f.width/2-1.5)+'px'}
+ function tick(){const line=innerHeight*0.6;const r=track.getBoundingClientRect();const p=Math.max(0,Math.min(1,(line-r.top)/Math.max(1,r.height)));
+  track.style.setProperty('--p',p);badges.forEach(b=>{const br=b.getBoundingClientRect();b.parentElement.classList.toggle('lit',br.top+br.height/2<=line)})}
+ layout();tick();addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{layout();tick()});addEventListener('load',()=>{layout();tick()});
 })();
