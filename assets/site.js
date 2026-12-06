@@ -106,3 +106,38 @@ document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();const q=cin.
   track.style.setProperty('--p',p);badges.forEach(b=>{const br=b.getBoundingClientRect();b.parentElement.classList.toggle('lit',br.top+br.height/2<=line)})}
  layout();tick();addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{layout();tick()});addEventListener('load',()=>{layout();tick()});
 })();
+// About "My path": line draws as you scroll, roles light up, tap a role for details
+(function(){
+ const h=[...document.querySelectorAll('h2')].find(x=>x.textContent.trim()==='My path');if(!h)return;
+ const list=h.parentElement.nextElementSibling;if(!list)return;
+ const rows=[...list.children];if(rows.length<2)return;
+ const MORE={
+  "Internships":["Worked in corporate communications: designed and edited fact sheets for 13 global offices and researched best-in-class examples for Procter &amp; Gamble's first citizenship report.","Named a top Careers in Business intern in 2015 and won a Ruby “Power of You” award in 2016."],
+  "B.S. in Journalism":["Studied strategic communication and worked as an account executive at 1804, the school's student-run integrated marketing firm.","Graduated summa cum laude."],
+  "Project &amp; Communication Coordinator":["Wrote the quarterly Global Business Services newsletter for 1,000+ employees, prepared executive videos, emails and presentations and grew engagement on our global Viva Engage channel, with messages read up 71%.","Led communications for a global innovation challenge that produced 85 employee solutions and over $200 million in potential cost benefit. <a href=\"case-study-innovation.html\">See the case study</a>"],
+  "Internal Global Communication Specialist":["Wrote CEO messages, presentations and town hall materials for 40,000+ employees, and supported the global culture rollout with 400+ multilingual assets used in 3,500+ leader-led sessions.","Earnings communications earned above 90% employee sentiment for CEO transparency. <a href=\"case-study-purpose.html\">See the case study</a>"],
+  "Employee Experience":["Led the change strategy that turned employee groups into globally aligned networks, guiding 100+ volunteer leaders and executive sponsors through new governance, platforms and roles.","Global Inclusion Week reached 10,000+ employees in 56 countries with 96% satisfaction. <a href=\"case-study-frontline.html\">See the case study</a>"],
+  "Global Content Strategist":["Advise executives and cross-functional teams on change communications, and lead multichannel strategies for global talent and learning programs.","Employee and culture storytelling across internal and external channels has generated 18,000 engagements and 600,000+ impressions."]
+ };
+ list.classList.add('path');
+ const track=document.createElement('div');track.className='path-track';track.innerHTML='<i></i>';list.style.position='relative';list.prepend(track);
+ const dots=[];
+ rows.forEach((r,n)=>{r.classList.add('path-row');const col=r.children[1];const seg=col&&col.querySelector('div[style*="position: absolute"]');if(seg)seg.remove();
+  const dot=col&&col.lastElementChild;if(dot){dot.classList.add('path-dot');dots.push(dot)}
+  const txt=r.children[2];const t=txt&&txt.querySelector('h3');if(!t)return;
+  const key=Object.keys(MORE).find(k=>t.innerHTML.startsWith(k));if(!key)return;
+  const id='pm'+n,[what,proud]=MORE[key];
+  const panel=document.createElement('div');panel.className='path-more';panel.id=id;panel.innerHTML='<div><p>'+what+'</p><p class="proud"><span>Proud moment</span>'+proud+'</p></div>';txt.appendChild(panel);
+  const btn=document.createElement('button');btn.type='button';btn.className='path-toggle';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls',id);btn.innerHTML='<span class="pl" aria-hidden="true"></span><span class="sr">More about this role</span>';
+  t.appendChild(btn);r.classList.add('has-more');
+  const tog=()=>{const o=r.classList.toggle('open');btn.setAttribute('aria-expanded',o);requestAnimationFrame(layout)};
+  btn.onclick=e=>{e.stopPropagation();tog()};r.onclick=e=>{if(e.target.closest('a'))return;tog()};
+ });
+ if(dots.length<2)return;
+ function layout(){const lr=list.getBoundingClientRect(),f=dots[0].getBoundingClientRect(),l=dots[dots.length-1].getBoundingClientRect();
+  track.style.left=(f.left-lr.left+f.width/2-1)+'px';track.style.top=(f.top-lr.top+f.height/2)+'px';track.style.height=(l.top-f.top)+'px';tick()}
+ function tick(){const line=innerHeight*0.62,r=track.getBoundingClientRect();track.style.setProperty('--p',Math.max(0,Math.min(1,(line-r.top)/Math.max(1,r.height))));
+  rows.forEach((row,i)=>{const d=dots[i];if(!d)return;const b=d.getBoundingClientRect();const on=b.top+b.height/2<=line;row.classList.toggle('lit',on);if(b.top<innerHeight*0.9)row.classList.add('seen')})}
+ layout();addEventListener('scroll',tick,{passive:true});addEventListener('resize',layout);addEventListener('load',layout);
+ list.addEventListener('transitionend',e=>{if(e.target.classList.contains('path-more'))layout()});
+})();
