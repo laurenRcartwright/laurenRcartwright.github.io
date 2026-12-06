@@ -33,3 +33,18 @@ KB.slice(0,4).forEach(e=>{const b=document.createElement('button');b.type='butto
 document.getElementById('chatFab').onclick=()=>{chat.classList.toggle('open');if(!greeted){greeted=true;reply("Hi, I'm AI Lauren. Ask me about my work, how I approach communications or what I'm great at.")}setTimeout(()=>cin.focus(),300)};
 document.getElementById('chatClose').onclick=()=>chat.classList.remove('open');
 document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();const q=cin.value.trim();if(!q)return;cin.value='';ask(q)};
+// case study stats: count up, pop in and draw a lime bar when scrolled into view
+(function(){
+ const nums=[...document.querySelectorAll('p[style*="font-size: 52px"][style*="#C4DD82"]')];
+ if(!nums.length)return;
+ nums.forEach((p,i)=>{p.dataset.final=p.textContent;p.classList.add('stat-num');p.parentElement.classList.add('stat-box');p.style.setProperty('--d',(i%4)*0.15+'s')});
+ const fmt=(n,dec,comma)=>{let s=n.toFixed(dec);return comma?Number(s).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec}):s};
+ function run(p){const final=p.dataset.final;const toks=[];final.replace(/\d[\d,]*(\.\d+)?/g,(m)=>{toks.push(m)});
+  if(!toks.length)return;const t0=performance.now()+parseFloat(getComputedStyle(p).getPropertyValue('--d'))*1000,d=1600;
+  (function step(t){const k=Math.max(0,Math.min(1,(t-t0)/d)),e=1-Math.pow(1-k,3);let j=0;
+   p.textContent=final.replace(/\d[\d,]*(\.\d+)?/g,(m)=>{const v=parseFloat(m.replace(/,/g,''));const dec=(m.split('.')[1]||'').length;return fmt(v*e,dec,m.includes(','))});
+   if(k<1)requestAnimationFrame(step);else p.textContent=final})(performance.now())}
+ nums.forEach(p=>{p.textContent=p.dataset.final.replace(/\d[\d,]*(\.\d+)?/g,'0')});
+ const box=nums[0].closest('section')||document.body;
+ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();box.classList.add('stats-on');nums.forEach(run)}}),{threshold:.35}).observe(box);
+})();
