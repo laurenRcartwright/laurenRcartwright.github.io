@@ -3,6 +3,8 @@ const hdr=document.getElementById('hdr');addEventListener('scroll',()=>hdr&&hdr.
 // mobile menu
 const mb=document.getElementById('menuBtn'),lk=document.getElementById('links');
 if(mb){mb.onclick=()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o)}}
+// rotating accent word in page titles
+document.querySelectorAll('.rot[data-words]').forEach(el=>{const w=el.dataset.words.split('|');let i=0;setInterval(()=>{i=(i+1)%w.length;el.innerHTML='<span>'+w[i]+'</span>'},2600)});
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
