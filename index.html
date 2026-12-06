@@ -215,6 +215,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .chat-form button{border:0;background:var(--lime);border-radius:50%;width:42px;height:42px;cursor:pointer;font-size:18px}
 .chat-note{font-size:11px;color:#8A8687;text-align:center;padding:0 14px 10px}
 
+
+.links .menu-only{display:none}
+.nav-r{display:flex;align-items:center;gap:12px}
+.menu-btn{display:none;width:44px;height:44px;border:0;background:var(--light);border-radius:12px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.menu-btn span{display:block;width:20px;height:2px;background:var(--ink);transition:transform .3s,opacity .3s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:980px){.links{display:none!important;position:absolute;left:0;right:0;top:72px;background:#fff;flex-direction:column;gap:0;padding:8px 20px 20px;border-bottom:1px solid #E6E8DF;box-shadow:0 16px 32px rgba(35,31,32,.08)}.links.open{display:flex!important}.links a{padding:16px 0;border-bottom:1px solid #EEF0E8;font-size:14px}.links a::after{display:none}.links .menu-only{display:block;color:var(--blue)}.nav-r .btn{display:none}.menu-btn{display:flex}}
+@media (max-width:600px){.chat-fab{padding:6px;font-size:0;gap:0;right:16px;bottom:16px}.chat-fab .live{left:40px;top:6px}.chat{right:16px;bottom:84px}}
+
 /* reveal */
 .reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -230,8 +241,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <header id="hdr"><div class="wrap nav">
 <a class="brand" href="#"><svg aria-hidden="true" width="34" height="27" viewBox="0 0 75 59"><defs><linearGradient id="lcG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ED36A"/><stop offset="1" stop-color="#DDF0A8"/></linearGradient><linearGradient id="lcB" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#CDEBFF"/><stop offset="1" stop-color="#5DB8FE"/></linearGradient></defs><path d="M31 4h36a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4h-4l3 8-11-8H31a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Z" fill="url(#lcG)" stroke="#04B054" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 18h34a4 4 0 0 1 4 4v23a4 4 0 0 1-4 4H22l-11 8 2-8h-3a4 4 0 0 1-4-4V22a4 4 0 0 1 4-4Z" fill="url(#lcB)" stroke="#0B93FF" stroke-width="2.5" stroke-linejoin="round"/><path d="M29 18h15a4 4 0 0 1 4 4v14H31a4 4 0 0 1-4-4V18Z" fill="#04B054" stroke="#04B054" stroke-width="2.5" stroke-linejoin="round"/></svg>Lauren Cartwright</a>
-<nav class="links"><a href="#work">Case studies</a><a href="#how">How I work</a><a href="expertise.html">Expertise</a><a href="portfolio.html">Portfolio</a><a href="awards.html">Awards</a><a href="about.html">About</a></nav>
-<a class="btn btn-blue" href="contact.html">Contact me</a>
+<nav class="links" id="links"><a href="#work">Case studies</a><a href="#how">How I work</a><a href="expertise.html">Expertise</a><a href="portfolio.html">Portfolio</a><a href="awards.html">Awards</a><a href="about.html">About</a><a class="menu-only" href="contact.html">Contact me</a></nav>
+<div class="nav-r"><a class="btn btn-blue" href="contact.html">Contact me</a><button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
 </div></header>
 
 <section class="hero">
@@ -384,6 +395,7 @@ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnec
 const hb=[...document.querySelectorAll('#howTabs button')],hp=[...document.querySelectorAll('.hp')];
 hb.forEach((b,i)=>b.onclick=()=>{hb.forEach(x=>x.classList.remove('on'));hp.forEach(x=>x.classList.remove('on'));b.classList.add('on');hp[i].classList.add('on')});
 
+const mb=document.getElementById('menuBtn'),lk=document.getElementById('links');mb.onclick=()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
 // AI Lauren (preview: answers from verified facts)
 const KB=[
  {q:"What do you do?",k:["what do you do","about you","who are you","tell me about","background","job","role now","current"],a:"I'm a global content strategist at Kimberly-Clark. For eight years I've shaped executive messages, culture programs and change campaigns for a 40,000-person workforce across 56 countries."},
