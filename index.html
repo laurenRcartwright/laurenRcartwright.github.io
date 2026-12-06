@@ -45,7 +45,7 @@ header.scrolled{box-shadow:0 6px 24px rgba(35,31,32,.08)}
 .b3{width:260px;height:260px;background:var(--lime);right:30%;top:-80px;animation-duration:15s;opacity:.25}
 @keyframes drift{to{transform:translate(80px,60px) scale(1.15)}}
 .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:64px;align-items:center}
-.hero h1{margin:0;font-size:clamp(48px,6.4vw,92px);line-height:1.02;letter-spacing:-.01em}
+.hero h1{min-height:5.15em;margin:0;font-size:clamp(48px,6.4vw,92px);line-height:1.02;letter-spacing:-.01em}
 .rot{display:inline-block;position:relative;color:var(--lime);font-style:italic;min-width:4.2ch}
 .rot span{display:inline-block;animation:wordIn .6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes wordIn{from{opacity:0;transform:translateY(.4em)}to{opacity:1;transform:none}}
@@ -226,6 +226,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media (max-width:980px){.links{display:none!important;position:absolute;left:0;right:0;top:72px;background:#fff;flex-direction:column;gap:0;padding:8px 20px 20px;border-bottom:1px solid #E6E8DF;box-shadow:0 16px 32px rgba(35,31,32,.08)}.links.open{display:flex!important}.links a{padding:16px 0;border-bottom:1px solid #EEF0E8;font-size:14px}.links a::after{display:none}.links .menu-only{display:block;color:var(--blue)}.nav-r .btn{display:none}.menu-btn{display:flex}}
 @media (max-width:600px){.chat-fab{padding:6px;font-size:0;gap:0;right:16px;bottom:16px}.chat-fab .live{left:40px;top:6px}.chat{right:16px;bottom:84px}}
 
+
+.reel{position:relative;aspect-ratio:4/5;border-radius:200px 200px 24px 24px;overflow:hidden;background:var(--deep)}
+.reel img{position:absolute!important;inset:0;width:100%;height:100%;aspect-ratio:auto!important;border-radius:0!important;object-fit:cover;opacity:0;animation:reel 24s infinite}
+.reel img:nth-child(1){animation-delay:0s}.reel img:nth-child(2){animation-delay:6s}.reel img:nth-child(3){animation-delay:12s}.reel img:nth-child(4){animation-delay:18s}
+@keyframes reel{0%{opacity:0;transform:scale(1.12) translateY(2%)}4%{opacity:1}25%{opacity:1}30%{opacity:0;transform:scale(1) translateY(0)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.reel img:first-child{opacity:1}}
+
 /* reveal */
 .reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -253,19 +260,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <p class="lede">Global content strategist at Kimberly-Clark. Eight years shaping executive messages, culture programs and change campaigns for a 40,000-person workforce across 56 countries.</p>
 <div class="ctas"><a class="btn btn-lime" href="#work">See my work</a><a class="btn btn-ghost" href="#contact">Let&#8217;s talk</a></div>
 </div>
-<div class="portrait"><img src="images/home/headshot.jpg" alt="Lauren Cartwright"><div class="badge"><b>8 years</b>in strategic communications</div></div>
+<div class="portrait"><div class="reel" role="img" aria-label="Photos of Lauren Cartwright"><img src="images/home/headshot.jpg" alt=""><img src="images/home/hero-camel-blazer-street.jpg" alt=""><img src="images/home/hero-olive-blazer-office.jpg" alt=""><img src="images/home/hero-camel-blazer-library.jpg" alt=""></div><div class="badge"><b>8 years</b>in strategic communications</div></div>
 </div>
 </section>
 
-<div class="strip" aria-hidden="true"><div class="track" id="track">
-<img src="images/home/strip0.jpg" alt=""><img src="images/home/strip1.jpg" alt=""><img src="images/home/strip2.jpg" alt=""><img src="images/home/strip3.jpg" alt=""><img src="images/home/strip4.jpg" alt="">
-</div></div>
 
-<section><div class="wrap intro-grid">
-<div class="reveal"><p class="eyebrow">Strategic communications · Content strategy</p>
-<h2 class="serif two-tone">Clear words. Human stories. <em>Change people follow.</em></h2></div>
-<p class="reveal d2">I&#8217;ve spent my career in strategic communications, and I start every project the same way: find out what people need to know, then say it clearly.</p>
-</div></section>
 
 <div class="stats"><div class="wrap stat-grid">
 <div class="stat reveal"><div class="num" data-to="40000" data-suffix="+">0</div><p>employees reached by the purpose launch</p></div>
@@ -371,7 +370,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 const words=["follow.","feel.","act on.","remember."];let wi=0;const rot=document.getElementById('rot');
 setInterval(()=>{wi=(wi+1)%words.length;rot.innerHTML='<span>'+words[wi]+'</span>'},2600);
 // duplicate strip for seamless loop
-const tr=document.getElementById('track');tr.innerHTML+=tr.innerHTML;
+
 // sticky header shadow
 const hdr=document.getElementById('hdr');addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>10));
 // reveal + counters
