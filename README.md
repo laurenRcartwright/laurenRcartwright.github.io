@@ -6,7 +6,7 @@ A plain HTML site, hosted free on GitHub Pages. No build step.
 - index.html: homepage
 - expertise.html, portfolio.html (Writing, Video and Design tabs), awards.html, about.html, contact.html
 - capabilities.html and writing.html only redirect to the new pages
-- case-study-networks.html, case-study-frontline.html, case-study-culture.html, case-study-innovation.html
+- case-study-networks.html, case-study-frontline.html, case-study-purpose.html, case-study-innovation.html
 
 ## Before launch
 - Replace every [bracketed] placeholder and [Draft] label
