@@ -7,7 +7,7 @@ if(mb){mb.onclick=()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria
 document.querySelectorAll('.rot[data-words]').forEach(el=>{const w=el.dataset.words.split('|');let i=0;setInterval(()=>{i=(i+1)%w.length;el.innerHTML='<span>'+w[i]+'</span>'},2600)});
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.reveal,.fly').forEach(el=>io.observe(el));
 // AI Lauren (preview: answers from verified facts)
 const KB=[
  {q:"What do you do?",k:["what do you do","about you","who are you","tell me about","background","job","role now","current"],a:"I'm a global content strategist at Kimberly-Clark. For eight years I've shaped executive messages, culture programs and change campaigns for a 40,000-person workforce across 56 countries."},

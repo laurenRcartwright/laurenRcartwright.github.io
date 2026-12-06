@@ -95,6 +95,11 @@ section a[href^="case-study"]{transition:color .2s}
 .cta-band [style*="background: #231F20"]{background:transparent!important;padding-left:0!important;padding-right:0!important}
 .page-hero .rot{display:inline-block;min-width:5.2ch}
 .page-hero .rot span{display:inline-block;animation:wordIn .6s cubic-bezier(.2,.7,.2,1) both}
+.fly{opacity:0;transform:translateX(-120px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.fly.in{opacity:1;transform:none}
+.fly [data-cap-icon]{transition:transform .6s .35s cubic-bezier(.3,1.6,.5,1)}
+.fly:not(.in) [data-cap-icon]{transform:scale(.4) rotate(-20deg)}
+@media (prefers-reduced-motion:reduce){.fly{opacity:1;transform:none}}
 /* AI Lauren chat */
 .chat-fab{position:fixed;right:24px;bottom:24px;z-index:60;display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:8px 22px 8px 8px;font:600 14px Inter,sans-serif;cursor:pointer;box-shadow:0 12px 32px rgba(35,31,32,.3);transition:transform .2s}
 .chat-fab:hover{transform:translateY(-3px)}
