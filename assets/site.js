@@ -117,7 +117,7 @@ document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();const q=cin.
   "Project &amp; Communication Coordinator":["Wrote the quarterly Global Business Services newsletter for 1,000+ employees, prepared executive videos, emails and presentations and grew engagement on our global Viva Engage channel, with messages read up 71%.","Led communications for a global innovation challenge that produced 85 employee solutions and over $200 million in potential cost benefit. <a href=\"case-study-innovation.html\">See the case study</a>"],
   "Internal Global Communication Specialist":["Wrote CEO messages, presentations and town hall materials for 40,000+ employees, and supported the global culture rollout with 400+ multilingual assets used in 3,500+ leader-led sessions.","Earnings communications earned above 90% employee sentiment for CEO transparency. <a href=\"case-study-purpose.html\">See the case study</a>"],
   "Employee Experience":["Led the change strategy that turned employee groups into globally aligned networks, guiding 100+ volunteer leaders and executive sponsors through new governance, platforms and roles.","Global Inclusion Week reached 10,000+ employees in 56 countries with 96% satisfaction. <a href=\"case-study-frontline.html\">See the case study</a>"],
-  "Global Content Strategist":["Advise executives and cross-functional teams on change communications, and lead multichannel strategies for global talent and learning programs.","Employee and culture storytelling across internal and external channels has generated 18,000 engagements and 600,000+ impressions."]
+  "Global Content Strategist":["Advise executives and cross-functional teams on change communications, and lead multichannel strategies for global talent and learning programs.",""]
  };
  list.classList.add('path');
  const track=document.createElement('div');track.className='path-track';track.innerHTML='<i></i>';list.style.position='relative';list.prepend(track);
@@ -127,7 +127,7 @@ document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();const q=cin.
   const txt=r.children[2];const t=txt&&txt.querySelector('h3');if(!t)return;
   const key=Object.keys(MORE).find(k=>t.innerHTML.startsWith(k));if(!key)return;
   const id='pm'+n,[what,proud]=MORE[key];
-  const panel=document.createElement('div');panel.className='path-more';panel.id=id;panel.innerHTML='<div><p>'+what+'</p><p class="proud"><span>Proud moment</span>'+proud+'</p></div>';txt.appendChild(panel);
+  const panel=document.createElement('div');panel.className='path-more';panel.id=id;panel.innerHTML='<div><p>'+what+'</p>'+(proud?'<p class="proud"><span>Proud moment</span>'+proud+'</p>':'')+'</div>';txt.appendChild(panel);
   const btn=document.createElement('button');btn.type='button';btn.className='path-toggle';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls',id);btn.innerHTML='<span class="pl" aria-hidden="true"></span><span class="sr">More about this role</span>';
   t.appendChild(btn);r.classList.add('has-more');
   const tog=()=>{const o=r.classList.toggle('open');btn.setAttribute('aria-expanded',o);requestAnimationFrame(layout)};
