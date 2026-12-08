@@ -263,6 +263,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .reach-map figcaption b{color:var(--ink)}
 @media (max-width:900px){.reach{padding:72px 0}.reach-grid{grid-template-columns:1fr;gap:40px}.reach-map{order:-1}}
 @media (prefers-reduced-motion:reduce){.reach-map .ring{animation:none}.reach-map .core{transition:none}}
+
+.approach{padding:96px 0}
+.ap-list{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ap{position:relative;background:var(--light);border-radius:16px;padding:36px 32px 32px;border-top:4px solid var(--lime);transition:transform .3s ease,box-shadow .3s ease}
+.ap:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(35,31,32,.1)}
+.ap-n{display:block;font-family:Newsreader,Georgia,serif;font-size:56px;line-height:1;color:var(--olive);margin-bottom:20px}
+.ap h3{margin:0 0 12px;font-size:21px;line-height:1.3;font-weight:600}
+.ap p{margin:0;font-size:16px;line-height:1.6;color:var(--muted)}
+.ap-more{margin:40px 0 0;text-align:center}
+.ap-more a{display:inline-flex;gap:10px;align-items:center;padding:14px 28px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;transition:background .25s,color .25s}
+.ap-more a span{transition:transform .25s}
+.ap-more a:hover{background:var(--lime);color:var(--ink)}
+.ap-more a:hover span{transform:translateX(4px)}
+@media (max-width:900px){.approach{padding:72px 0}.ap-list{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -340,8 +354,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="mk-foot"><span><b>Lead with the change,</b> not the strategy</span><span><b>Answer</b> what it means for me</span><span><b>One clear action</b> and a deadline</span></div>
 </div></section>
 
+<section id="approach" class="approach"><div class="wrap">
+<div class="reveal"><p class="eyebrow">How I work</p><h2 class="serif two-tone">Three habits behind <em>every project.</em></h2></div>
+<ol class="ap-list">
+<li class="ap reveal d1"><span class="ap-n">01</span><h3>I ask questions before choosing an approach.</h3><p>Who needs to hear this, what do they already know and what should they do next? The answers shape the plan.</p></li>
+<li class="ap reveal d2"><span class="ap-n">02</span><h3>I look for the creative opportunity.</h3><p>Even a routine update can become a story, a video or a moment people remember.</p></li>
+<li class="ap reveal d3"><span class="ap-n">03</span><h3>I consider the needs of the people receiving the message.</h3><p>Where they work, what language they speak and what&#8217;s already on their plate.</p></li>
+</ol>
+<p class="ap-more reveal"><a href="about.html">Get to know me <span aria-hidden="true">&#8594;</span></a></p>
+</div></section>
+
 <section id="how"><div class="wrap">
-<div class="reveal"><p class="eyebrow">How I work</p><h2 class="serif two-tone">Where communications is going, <em>and where I already am.</em></h2></div>
+<div class="reveal"><p class="eyebrow">Where comms is going</p><h2 class="serif two-tone">Where communications is going, <em>and where I already am.</em></h2></div>
 <div class="how-grid reveal d1">
 <div class="how-tabs" id="howTabs">
 <button class="on"><i></i>Equip the managers</button>
