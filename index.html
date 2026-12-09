@@ -29,7 +29,7 @@ header.scrolled{box-shadow:0 6px 24px rgba(35,31,32,.08)}
 .links{display:flex;gap:28px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
 .links a{text-decoration:none;position:relative;padding:6px 0}
 .links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--lime);transition:right .3s}
-.links a:hover::after{right:0}
+.links a:hover::after,.links a.on::after{right:0}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 24px;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,118,197,.25)}
 .btn-blue{background:var(--blue);color:#fff}
@@ -329,7 +329,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <header id="hdr"><div class="wrap nav">
 <a class="brand" href="#"><svg aria-hidden="true" width="34" height="27" viewBox="0 0 75 59"><defs><linearGradient id="lcG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ED36A"/><stop offset="1" stop-color="#DDF0A8"/></linearGradient><linearGradient id="lcB" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#CDEBFF"/><stop offset="1" stop-color="#5DB8FE"/></linearGradient></defs><path d="M31 4h36a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4h-4l3 8-11-8H31a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Z" fill="url(#lcG)" stroke="#04B054" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 18h34a4 4 0 0 1 4 4v23a4 4 0 0 1-4 4H22l-11 8 2-8h-3a4 4 0 0 1-4-4V22a4 4 0 0 1 4-4Z" fill="url(#lcB)" stroke="#0B93FF" stroke-width="2.5" stroke-linejoin="round"/><path d="M29 18h15a4 4 0 0 1 4 4v14H31a4 4 0 0 1-4-4V18Z" fill="#04B054" stroke="#04B054" stroke-width="2.5" stroke-linejoin="round"/></svg>Lauren Cartwright</a>
-<nav class="links" id="links"><a href="#work">Case studies</a><a href="#how">How I work</a><a href="expertise.html">Expertise</a><a href="portfolio.html">Portfolio</a><a href="awards.html">Awards</a><a href="about.html">About</a><a class="menu-only" href="contact.html">Contact me</a></nav>
+<nav class="links" id="links"><a href="index.html" class="on">Home</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="about.html">About</a><a class="menu-only" href="contact.html">Contact me</a></nav>
 <div class="nav-r"><a class="btn btn-blue" href="contact.html">Contact me</a><button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
 </div></header>
 
@@ -449,7 +449,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="reveal d2" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a class="btn btn-lime" href="mailto:LailaC11@gmail.com">Email me</a><a class="btn btn-ghost" href="https://www.linkedin.com/in/laurenrcartwright">LinkedIn</a></div>
 </div></section>
 
-<footer><div class="wrap"><span>© 2026 Lauren Cartwright</span><span style="display:flex;gap:20px"><a href="https://www.linkedin.com/in/laurenrcartwright">LinkedIn</a><a href="mailto:LailaC11@gmail.com">Email</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Lauren Cartwright</span><span style="display:flex;gap:20px;flex-wrap:wrap"><a href="portfolio.html">Portfolio</a><a href="expertise.html">Expertise</a><a href="awards.html">Awards</a><a href="https://www.linkedin.com/in/laurenrcartwright">LinkedIn</a><a href="mailto:LailaC11@gmail.com">Email</a></span></div></footer>
 
 
 <button class="chat-fab" id="chatFab" aria-label="Chat with AI Lauren"><img src="images/home/avatar-illustrated.jpg" alt=""><span class="live"></span>Ask AI Lauren</button>
