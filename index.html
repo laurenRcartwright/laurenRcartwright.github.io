@@ -332,6 +332,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .dd-menu a::after{display:none}
 .dd-menu a:hover{background:#F5F7EE}
 @media (max-width:980px){.dd{display:block}.dd>a{display:block}.dd>a .car{display:none}.dd-menu{position:static;opacity:1;visibility:visible;transform:none;padding:0 0 0 16px;min-width:0}.dd-menu::before{display:none}.dd-menu a{padding:12px 0!important;border-bottom:1px solid #EEF0E8!important;font-size:13px;color:#555152!important}}
+
+/* dynamic step icons */
+.st-ic svg{transition:stroke .4s,transform .5s}
+.steps.lit .st-ic{animation:icSpin .9s cubic-bezier(.3,1.4,.5,1) both}
+.steps.lit .st:nth-child(2) .st-ic{animation-delay:.4s}.steps.lit .st:nth-child(3) .st-ic{animation-delay:.8s}.steps.lit .st:nth-child(4) .st-ic{animation-delay:1.2s}
+@keyframes icSpin{0%{transform:rotate(-200deg) scale(.6);background:#fff}70%{transform:rotate(15deg) scale(1.15)}100%{transform:rotate(0) scale(1.06);background:var(--lime)}}
+.st.cur .st-ic{background:var(--ink)!important;box-shadow:0 0 0 2px var(--ink),0 0 0 8px rgba(196,221,130,.45)!important}
+.st.cur .st-ic svg{stroke:var(--lime);transform:scale(1.12) rotate(360deg)}
+.st-ic svg{transition:stroke .4s,transform .7s cubic-bezier(.3,1.3,.5,1)!important}
+.st.cur h3{color:var(--olive)}
+.st-ic:hover svg{animation:icWiggle .6s ease}
+@keyframes icWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+.st h3{transition:color .4s}
+@media (prefers-reduced-motion:reduce){.steps.lit .st-ic{animation:none}}
 </style>
 </head>
 <body>
@@ -534,5 +548,13 @@ function set(k){ms.forEach(m=>{const o=m.dataset.k===k;m.classList.toggle('on',o
 ms.forEach(m=>{m.addEventListener('click',()=>set(m.dataset.k));m.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)set(m.dataset.k)})})})();
 </script>
 <script>(function(){const st=document.querySelector('.steps');if(!st)return;new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){st.classList.add('lit');o.disconnect()}}),{threshold:.4}).observe(st)})();</script>
+<script>(function(){const sts=[...document.querySelectorAll('.st')];if(!sts.length)return;let t=null;
+function cur(){const mid=innerHeight*0.5,box=document.querySelector('.steps').getBoundingClientRect();
+ if(box.bottom<0||box.top>innerHeight){sts.forEach(x=>x.classList.remove('cur'));return}
+ let best=null,d=1e9;const wide=innerWidth>640;
+ if(wide){const p=Math.max(0,Math.min(.999,(innerHeight*0.85-box.top)/(innerHeight*0.6)));best=sts[Math.floor(p*sts.length)]}
+ else sts.forEach(x=>{const r=x.getBoundingClientRect(),c=Math.abs(r.top+28-mid);if(c<d){d=c;best=x}});
+ sts.forEach(x=>x.classList.toggle('cur',x===best))}
+addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(()=>{t=null;cur()})},{passive:true});cur()})();</script>
 </body>
 </html>
