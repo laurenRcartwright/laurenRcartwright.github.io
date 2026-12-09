@@ -304,6 +304,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .map-legend button{border:1.5px solid var(--olive);background:#fff;border-radius:999px;padding:7px 14px;font:600 13px Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer}
 .map-legend button.on{background:var(--lime);border-color:var(--ink)}
 @media (max-width:600px){.mk{width:38px;height:38px}.mk-ic svg{width:19px;height:19px}.mk-lb{display:none}.map-legend{display:flex}.map-hint{display:none}}
+
+.steps{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative;counter-reset:st}
+.steps::before{content:"";position:absolute;top:28px;left:28px;right:calc(25% - 49px);height:2px;background:#E6E8DF}
+.steps::after{content:"";position:absolute;top:28px;left:28px;height:2px;width:0;background:linear-gradient(90deg,var(--lime),var(--olive));transition:width 1.6s cubic-bezier(.4,0,.2,1) .2s}
+.steps.lit::after{width:calc(75% + 21px)}
+.st{position:relative}
+.st-top{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.st-ic{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #D9DCCF;display:flex;align-items:center;justify-content:center;transition:background .5s,box-shadow .5s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.st-ic svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.steps.lit .st-ic{background:var(--lime);box-shadow:0 0 0 2px var(--olive);transform:scale(1.06)}
+.steps.lit .st:nth-child(2) .st-ic{transition-delay:.4s}.steps.lit .st:nth-child(3) .st-ic{transition-delay:.8s}.steps.lit .st:nth-child(4) .st-ic{transition-delay:1.2s}
+.st-n{font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--olive);background:var(--tint);padding:4px 10px;border-radius:999px;position:relative;z-index:1}
+.st h3{margin:0 0 10px;font-family:Newsreader,Georgia,serif;font-size:30px;font-weight:500}
+.st p{margin:0;font-size:16px;line-height:1.65;color:var(--muted)}
+.st:not(:last-child) h3::after{content:" \2192";color:var(--olive);font-family:Inter,system-ui,sans-serif;font-size:22px;opacity:.6}
+@media (max-width:900px){.steps{grid-template-columns:1fr;gap:32px;padding-left:0}.steps::before{top:28px;bottom:28px;left:27px;right:auto;width:2px;height:auto}.steps::after{top:28px;left:27px;width:2px;height:0;transition:height 1.6s cubic-bezier(.4,0,.2,1) .2s}.steps.lit::after{width:2px;height:calc(100% - 56px)}.st{display:grid;grid-template-columns:56px 1fr;column-gap:20px}.st-top{grid-row:1/span 2;flex-direction:column;align-items:flex-start;margin:0}.st-n{display:none}.st h3{margin-top:10px}.st:not(:last-child) h3::after{content:none}}
+@media (prefers-reduced-motion:reduce){.steps::after,.st-ic{transition:none}}
 </style>
 </head>
 <body>
@@ -379,12 +396,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></section>
 
 <section id="approach" class="approach"><div class="wrap">
-<div class="reveal"><p class="eyebrow">How I work</p><h2 class="serif two-tone">Three habits behind <em>every project.</em></h2></div>
-<ol class="ap-list">
-<li class="ap reveal d1"><span class="ap-n">01</span><h3>I ask questions before choosing an approach.</h3><p>Who needs to hear this, what do they already know and what should they do next? The answers shape the plan.</p></li>
-<li class="ap reveal d2"><span class="ap-n">02</span><h3>I look for the creative opportunity.</h3><p>Even a routine update can become a story, a video or a moment people remember.</p></li>
-<li class="ap reveal d3"><span class="ap-n">03</span><h3>I consider the needs of the people receiving the message.</h3><p>Where they work, what language they speak and what&#8217;s already on their plate.</p></li>
-</ol>
+<div class="reveal"><p class="eyebrow">How I work</p><h2 class="serif two-tone">My approach to business challenges: <em>understand, connect, create, activate.</em></h2></div>
+<ol class="steps" aria-label="My four-step approach"><li class="st reveal d0"><div class="st-top"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><span class="st-n">01</span></div><h3>Understand</h3><p>I ask questions before choosing an approach: what the business needs, who it affects and what success looks like.</p></li><li class="st reveal d1"><div class="st-top"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M2.5 19c.6-3 2.3-4.5 4.5-4.5s3.9 1.5 4.5 4.5M12.5 19c.6-3 2.3-4.5 4.5-4.5s3.9 1.5 4.5 4.5"/></svg></span><span class="st-n">02</span></div><h3>Connect</h3><p>I consider the people receiving the message: where they work, what they already know and who they trust. Then I bring the right partners in early.</p></li><li class="st reveal d2"><div class="st-top"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><span class="st-n">03</span></div><h3>Create</h3><p>I look for the creative opportunity, whether that&#8217;s a story, a video, a toolkit or a moment people remember.</p></li><li class="st reveal d3"><div class="st-top"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 15l-3-3c1.5-4.5 5.5-9 12-9 0 6.5-4.5 10.5-9 12z"/><circle cx="14.5" cy="9.5" r="1.5"/></svg></span><span class="st-n">04</span></div><h3>Activate</h3><p>I put it in motion through leaders, channels and communities, then measure what landed and adjust.</p></li></ol>
 <p class="ap-more reveal"><a href="about.html">Get to know me <span aria-hidden="true">&#8594;</span></a></p>
 </div></section>
 
@@ -512,5 +525,6 @@ document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();const q=cin.
 function set(k){ms.forEach(m=>{const o=m.dataset.k===k;m.classList.toggle('on',o);m.setAttribute('aria-pressed',o)});ps.forEach(p=>p.classList.toggle('on',p.dataset.k===k))}
 ms.forEach(m=>{m.addEventListener('click',()=>set(m.dataset.k));m.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)set(m.dataset.k)})})})();
 </script>
+<script>(function(){const st=document.querySelector('.steps');if(!st)return;new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){st.classList.add('lit');o.disconnect()}}),{threshold:.4}).observe(st)})();</script>
 </body>
 </html>
