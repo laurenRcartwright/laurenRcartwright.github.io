@@ -198,19 +198,19 @@ img.zoomable:hover,img.zoomable:focus-visible{transform:translateY(-4px);box-sha
 .aw-card:hover{transform:translateY(-6px);border-color:#C4DD82;background:rgba(196,221,130,.08)}
 .aw-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
 .aw-medal{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#231F20;background:linear-gradient(135deg,#DDF0A8,#9ED36A);box-shadow:0 0 0 6px rgba(196,221,130,.15)}
-.aw-pill{font-size:12px;font-weight:600;color:#C4DD82;border:1px solid rgba(196,221,130,.45);padding:5px 12px;border-radius:999px}
+.aw-pill{font-size:13.5px;font-weight:600;color:#C4DD82;border:1px solid rgba(196,221,130,.45);padding:5px 12px;border-radius:999px}
 .aw-year{margin:0 0 6px;font-family:Newsreader,Georgia,serif;font-size:22px;font-style:italic;color:#6CC7F8}
-.aw-card h3{margin:0;font-family:Newsreader,Georgia,serif;font-size:28px;font-weight:500;line-height:1.2;color:#fff}
-.aw-org{margin:6px 0 0;font-size:15px;font-weight:600;color:#E6E4E5}
-.aw-desc{margin:12px 0 0;font-size:15.5px;line-height:1.6;color:#CFCDCE}
+.aw-card h3{margin:0;font-family:Newsreader,Georgia,serif;font-size:31px;font-weight:500;line-height:1.2;color:#fff}
+.aw-org{margin:6px 0 0;font-size:16.5px;font-weight:600;color:#E6E4E5}
+.aw-desc{margin:12px 0 0;font-size:17.5px;line-height:1.6;color:#CFCDCE}
 .aw-desc strong{color:#C4DD82}
 .aw-won{margin-top:28px;padding:32px;border-radius:18px;background:#C4DD82;color:#231F20}
 .aw-won-head{display:flex;align-items:center;gap:22px;margin-bottom:18px}
 .aw-big{font-family:Newsreader,Georgia,serif;font-size:88px;line-height:.85;font-weight:500;color:#231F20}
 .aw-won-head h3{margin:0;font-family:Newsreader,Georgia,serif;font-size:28px;font-weight:500;line-height:1.2}
-.aw-won-head p{margin:6px 0 0;font-size:15px;color:#3A4A1C}
+.aw-won-head p{margin:6px 0 0;font-size:16.5px;color:#3A4A1C}
 .aw-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.aw-list li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.55);font-size:15.5px;line-height:1.45;transition:background .25s}
+.aw-list li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.55);font-size:17px;line-height:1.45;transition:background .25s}
 .aw-list li:hover{background:#fff}
 .aw-ry{flex:0 0 auto;font-size:12px;font-weight:700;color:#fff;background:#4D6B1F;padding:3px 8px;border-radius:6px;margin-top:1px}
 .aw-list a{color:#231F20;text-decoration:none;font-weight:500}
@@ -222,7 +222,7 @@ img.zoomable:hover,img.zoomable:focus-visible{transform:translateY(-4px);box-sha
 .aw-quad>.aw-card:nth-of-type(2){padding-left:150px;padding-bottom:70px}
 .aw-quad>.aw-card:nth-of-type(3){padding-right:150px;padding-top:70px}
 .aw-quad>.aw-card:nth-of-type(4){padding-left:150px;padding-top:70px}
-.aw-quad .aw-top{gap:12px}.aw-quad .aw-pill{white-space:nowrap}
+.aw-quad .aw-top{gap:12px;flex-wrap:wrap}.aw-quad .aw-pill{white-space:nowrap}
 .aw-logo{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 18px;border-radius:14px;background:#fff;box-shadow:0 0 0 6px rgba(196,221,130,.15)}
 .aw-logo img{display:block}
 .aw-logo--kc img{height:22px}
