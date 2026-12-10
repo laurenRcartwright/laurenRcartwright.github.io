@@ -251,6 +251,26 @@ img.zoomable:hover,img.zoomable:focus-visible{transform:translateY(-4px);box-sha
 .qc-dots button{width:12px;height:12px;border-radius:50%;border:0;background:#A9CDE6;cursor:pointer;padding:0;transition:background .3s,width .3s}
 .qc-dots button.on{background:#1F5F8B;width:32px;border-radius:999px}
 .qc-item{justify-content:center}
+
+/* employer awards newspaper clipping (Lauren 2026-12-10) */
+.np{position:relative;margin:40px auto 8px;max-width:1080px;background:#F3EEE1;color:#1C1A17;padding:34px 40px 40px;transform:rotate(-.7deg);
+box-shadow:0 18px 40px rgba(0,0,0,.45);
+clip-path:polygon(0 1.2%,3% 0,6% 1%,9% .2%,13% 1.1%,17% .1%,21% .9%,25% 0,29% 1%,33% .3%,37% 1.2%,41% .2%,45% 1%,49% 0,53% .9%,57% .2%,61% 1.1%,65% .1%,69% 1%,73% .3%,77% 1.2%,81% 0,85% .9%,89% .2%,93% 1.1%,97% .1%,100% .8%,100% 99.2%,97% 100%,93% 99%,89% 99.8%,85% 98.9%,81% 99.9%,77% 99%,73% 100%,69% 99.1%,65% 99.8%,61% 98.9%,57% 99.9%,53% 99%,49% 100%,45% 99.1%,41% 99.8%,37% 98.9%,33% 99.9%,29% 99%,25% 100%,21% 99.1%,17% 99.8%,13% 98.9%,9% 99.9%,5% 99%,0 99.8%);
+background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:3px 3px}
+.np-top{display:flex;justify-content:space-between;font:600 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid #1C1A17;padding-bottom:8px}
+.np-mast{font-family:Newsreader,Georgia,serif;font-weight:700;font-size:56px;line-height:1;text-align:center;margin:16px 0 10px;letter-spacing:-.01em}
+.np-mast em{font-style:italic;font-weight:500}
+.np-rule{border-top:3px double #1C1A17;border-bottom:1px solid #1C1A17;height:4px;margin-bottom:14px}
+.np-deck{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:21px;text-align:center;margin:0 auto 22px;max-width:760px;line-height:1.4}
+.np-deck b{font-style:normal}
+.np-cols{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #1C1A17}
+.np-item{padding:16px 20px 18px;border-right:1px solid #8a8478;border-bottom:1px solid #8a8478}
+.np-item:nth-child(3n){border-right:0}.np-item:nth-child(n+4){border-bottom:0}
+.np-kick{margin:0 0 6px;font:700 12px/1 Inter,sans-serif;letter-spacing:.12em;color:#4D6B1F}
+.np-item h4{margin:0 0 10px;font-family:Newsreader,Georgia,serif;font-size:22px;line-height:1.2;font-weight:600}
+.np-item h4 a{color:#1C1A17;text-decoration:none}.np-item h4 a:hover{text-decoration:underline}
+.np-more{font:500 13px Inter,sans-serif;color:#0B76C5;text-decoration:none}
+@media (max-width:820px){.np{padding:24px 20px 28px;transform:rotate(-.4deg)}.np-mast{font-size:40px}.np-cols{grid-template-columns:1fr}.np-item{border-right:0!important;border-bottom:1px solid #8a8478!important}.np-item:last-child{border-bottom:0!important}.np-top span:nth-child(2){display:none}}
 /* AI Lauren chat */
 .chat-fab{position:fixed;right:24px;bottom:24px;z-index:60;display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:8px 22px 8px 8px;font:600 14px Inter,sans-serif;cursor:pointer;box-shadow:0 12px 32px rgba(35,31,32,.3);transition:transform .2s}
 .chat-fab:hover{transform:translateY(-3px)}
