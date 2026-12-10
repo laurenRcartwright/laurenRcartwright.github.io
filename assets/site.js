@@ -74,7 +74,7 @@ document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();const q=cin.
 // work samples: open full screen, swipe or arrow through
 (function(){
  const h=[...document.querySelectorAll('h2')].find(x=>x.textContent.trim()==='Work samples');if(!h)return;
- const sec=h.closest('section');const imgs=[...sec.querySelectorAll('figure img')];if(!imgs.length)return;
+ const sec=h.closest('section');const imgs=[...sec.querySelectorAll('figure img')].filter(x=>!x.closest('.evo-tile'));if(!imgs.length)return;
  const lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Work sample viewer');
  lb.innerHTML='<button class="lb-x" aria-label="Close">&times;</button><button class="lb-nav lb-prev" aria-label="Previous sample">&#8249;</button><figure class="lb-fig"><img alt=""><figcaption><span class="lb-n"></span><span class="lb-c"></span></figcaption></figure><button class="lb-nav lb-next" aria-label="Next sample">&#8250;</button>';
  document.body.appendChild(lb);
