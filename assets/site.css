@@ -261,7 +261,7 @@ background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);backgroun
 .np-mast{font-family:Newsreader,Georgia,serif;font-weight:700;font-size:56px;line-height:1;text-align:center;margin:16px 0 10px;letter-spacing:-.01em}
 .np-mast em{font-style:italic;font-weight:500}
 .np-rule{border-top:3px double #1C1A17;border-bottom:1px solid #1C1A17;height:4px;margin-bottom:14px}
-.np-deck{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:21px;text-align:center;margin:0 auto 22px;max-width:760px;line-height:1.4}
+.np-deck{font-family:Inter,system-ui,sans-serif;font-style:normal;font-size:18px;color:#3a3630;text-align:center;margin:0 auto 22px;max-width:760px;line-height:1.4}
 .np-deck b{font-style:normal}
 .np-cols{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #1C1A17}
 .np-item{padding:16px 20px 18px;border-right:1px solid #8a8478;border-bottom:1px solid #8a8478}
