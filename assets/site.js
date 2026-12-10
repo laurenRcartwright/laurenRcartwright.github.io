@@ -141,3 +141,9 @@ document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();const q=cin.
  layout();addEventListener('scroll',tick,{passive:true});addEventListener('resize',layout);addEventListener('load',layout);
  list.addEventListener('transitionend',e=>{if(e.target.classList.contains('path-more'))layout()});
 })();
+
+// quote carousels (subpages)
+document.querySelectorAll('.qc').forEach(qc=>{const it=[...qc.querySelectorAll('.qc-item')],ds=[...qc.querySelectorAll('.qc-dots button')];if(it.length<2)return;let i=0,t;
+const show=n=>{it[i].classList.remove('on');it[i].setAttribute('aria-hidden','true');ds[i].classList.remove('on');i=n;it[i].classList.add('on');it[i].setAttribute('aria-hidden','false');ds[i].classList.add('on')};
+const go=()=>{clearInterval(t);t=setInterval(()=>show((i+1)%it.length),7000)};
+ds.forEach((d,n)=>d.onclick=()=>{show(n);go()});qc.addEventListener('mouseenter',()=>clearInterval(t));qc.addEventListener('mouseleave',go);go()});

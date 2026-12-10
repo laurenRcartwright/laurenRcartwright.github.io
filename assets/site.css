@@ -242,6 +242,15 @@ img.zoomable:hover,img.zoomable:focus-visible{transform:translateY(-4px);box-sha
 .cert-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(35,31,32,.08)}
 .cert-card p{margin:0;font-size:17px;font-weight:600;line-height:1.4;color:#231F20}
 .cert-badge{flex:0 0 46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#231F20;background:linear-gradient(135deg,#DDF0A8,#9ED36A)}
+
+/* quote carousel on subpages (Lauren 2026-12-10) */
+.qc-track{display:grid}
+.qc-item{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .7s,transform .7s,visibility 0s .7s}
+.qc-item.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s,transform .7s}
+.qc-dots{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;justify-content:center}
+.qc-dots button{width:12px;height:12px;border-radius:50%;border:0;background:#A9CDE6;cursor:pointer;padding:0;transition:background .3s,width .3s}
+.qc-dots button.on{background:#1F5F8B;width:32px;border-radius:999px}
+.qc-item{justify-content:center}
 /* AI Lauren chat */
 .chat-fab{position:fixed;right:24px;bottom:24px;z-index:60;display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:8px 22px 8px 8px;font:600 14px Inter,sans-serif;cursor:pointer;box-shadow:0 12px 32px rgba(35,31,32,.3);transition:transform .2s}
 .chat-fab:hover{transform:translateY(-3px)}
