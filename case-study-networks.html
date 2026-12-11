@@ -80,9 +80,9 @@ section,header>div,footer>div{padding-left:20px !important;padding-right:20px !i
 <section class="reveal" style="max-width: 1200px; margin: 0 auto; padding: 88px 32px 0">
 <h2 style="margin: 0 0 32px; font-family: Newsreader, Georgia, serif; font-size: 36px; font-weight: 500">Work samples</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
-<figure style="margin: 0"><img alt="Photo collage of Inclusion Network events from the Leadership Toolkit cover" height="797" src="images/work/networks-toolkit-cover.jpg" style="display: block; width: 100%; height: auto; aspect-ratio: 2134 / 797; object-fit: cover; border-radius: 10px; border: 1px solid #E6E8DF" width="2134"/><figcaption style="margin-top: 12px; font-size: 15px; line-height: 1.5; color: #555152">Inclusion Network Leadership Toolkit: how to stand up and run a network in any region.</figcaption></figure>
+<figure style="margin: 0"><button class="evo-tile" type="button" data-evo-open="toolkit" aria-haspopup="dialog"><img src="images/work/networks-toolkit/slide-01.jpg" alt="Cover of the Inclusion Network Leadership Toolkit" loading="lazy" draggable="false" oncontextmenu="return false"><span class="evo-badge">View all 16 slides</span></button><figcaption style="margin-top: 12px; font-size: 15px; line-height: 1.5; color: #555152">Inclusion Network Leadership Toolkit: how to stand up and run a network in any region.</figcaption></figure>
 <figure style="margin: 0"><img alt="Cover of the Leading with Belonging Inclusion Network Leader Summit look book" height="825" src="images/work/networks-summit-cover.png" style="display: block; width: 100%; height: auto; aspect-ratio: 1467 / 825; object-fit: cover; border-radius: 10px; border: 1px solid #E6E8DF" width="1467"/><figcaption style="margin-top: 12px; font-size: 15px; line-height: 1.5; color: #555152">Leading with Belonging: the Inclusion Network Leader Summit look book from three days in New York City.</figcaption></figure>
-<figure style="margin: 0"><button class="evo-tile" type="button" data-evo-open aria-haspopup="dialog"><img src="images/work/networks-evolution/slide-01.jpg" alt="Cover slide: From ERGs to Inclusion Networks" width="1600" height="900" loading="lazy" draggable="false" oncontextmenu="return false"><span class="evo-badge">View all 13 slides</span></button><figcaption style="margin-top: 12px; font-size: 15px; line-height: 1.5; color: #555152">From ERGs to Inclusion Networks: the year-by-year story, from the 2022 roadmap I created to the 2026 leader summit.</figcaption></figure>
+<figure style="margin: 0"><button class="evo-tile" type="button" data-evo-open="evolution" aria-haspopup="dialog"><img src="images/work/networks-evolution/slide-01.jpg" alt="Cover slide: From ERGs to Inclusion Networks" loading="lazy" draggable="false" oncontextmenu="return false"><span class="evo-badge">View all 13 slides</span></button><figcaption style="margin-top: 12px; font-size: 15px; line-height: 1.5; color: #555152">From ERGs to Inclusion Networks: the year-by-year story, from the 2022 roadmap I created to the 2026 leader summit.</figcaption></figure>
 </div>
 </section>
 <section class="reveal" style="max-width: 1200px; margin: 88px auto 0; padding: 0 32px">
@@ -187,20 +187,69 @@ section,header>div,footer>div{padding-left:20px !important;padding-right:20px !i
 </div>
 <div class="evo-bar"><div class="evo-dots" role="tablist"><button type="button" role="tab" aria-label="Go to slide 1"></button><button type="button" role="tab" aria-label="Go to slide 2"></button><button type="button" role="tab" aria-label="Go to slide 3"></button><button type="button" role="tab" aria-label="Go to slide 4"></button><button type="button" role="tab" aria-label="Go to slide 5"></button><button type="button" role="tab" aria-label="Go to slide 6"></button><button type="button" role="tab" aria-label="Go to slide 7"></button><button type="button" role="tab" aria-label="Go to slide 8"></button><button type="button" role="tab" aria-label="Go to slide 9"></button><button type="button" role="tab" aria-label="Go to slide 10"></button><button type="button" role="tab" aria-label="Go to slide 11"></button><button type="button" role="tab" aria-label="Go to slide 12"></button><button type="button" role="tab" aria-label="Go to slide 13"></button></div><span style="display:flex;align-items:center;gap:14px"><span class="evo-count" aria-live="polite">1 / 13</span><button class="evo-fs" type="button">Full screen</button></span></div></div>
 <script>
-(function(){var s=document.querySelector('.evo-stage');if(!s)return;var im=s.querySelectorAll('img'),d=document.querySelectorAll('.evo-dots button'),c=document.querySelector('.evo-count'),i=0,n=im.length;
+(function(){var m=document.getElementById('evolution');if(!m)return;var s=m.querySelector('.evo-stage'),im=s.querySelectorAll('img'),d=m.querySelectorAll('.evo-dots button'),c=m.querySelector('.evo-count'),i=0,n=im.length,last=null;
 function go(k){i=(k+n)%n;im.forEach(function(e,j){e.classList.toggle('on',j===i);if(j===i||j===(i+1)%n)e.loading='eager'});d.forEach(function(e,j){e.classList.toggle('on',j===i);e.setAttribute('aria-selected',j===i)});c.textContent=(i+1)+' / '+n}
-s.querySelector('.evo-prev').onclick=function(){go(i-1)};s.querySelector('.evo-next').onclick=function(){go(i+1)};
+m.querySelector('.evo-prev').onclick=function(){go(i-1)};m.querySelector('.evo-next').onclick=function(){go(i+1)};
 d.forEach(function(e,j){e.onclick=function(){go(j)}});
-s.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowRight')go(i+1)});
+m.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowRight')go(i+1);if(e.key==='Escape')close_()});
 var x=null;s.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});s.addEventListener('touchend',function(e){if(x===null)return;var dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>40)go(dx<0?i+1:i-1);x=null});
-var f=document.querySelector('.evo-fs');if(f&&s.requestFullscreen){f.onclick=function(){s.requestFullscreen()}}else if(f){f.style.display='none'}
-var m=document.getElementById('evolution'),last=null;
+var f=m.querySelector('.evo-fs');if(f&&s.requestFullscreen){f.onclick=function(){s.requestFullscreen()}}else if(f){f.style.display='none'}
 function open_(){last=document.activeElement;m.hidden=false;document.body.style.overflow='hidden';go(0);s.focus()}
 function close_(){if(document.fullscreenElement)document.exitFullscreen();m.hidden=true;document.body.style.overflow='';if(last)last.focus()}
-document.querySelectorAll('[data-evo-open]').forEach(function(b){b.onclick=open_});
+document.querySelectorAll('[data-evo-open="evolution"]').forEach(function(b){b.onclick=open_});
 m.querySelector('.evo-x').onclick=close_;m.addEventListener('click',function(e){if(e.target===m)close_()});
-document.addEventListener('keydown',function(e){if(!m.hidden&&e.key==='Escape')close_()});
-go(0)})();
+})();
+</script>
+</div>
+<div class="evo" id="toolkit" role="dialog" aria-modal="true" aria-label="Inclusion Network Leadership Toolkit slides" hidden>
+<style>
+.evo{position:fixed;inset:0;z-index:100000;background:#14160E;display:flex;align-items:center;justify-content:center;padding:24px}
+.evo[hidden]{display:none}
+.evo-inner{width:min(1280px,100%,calc((100vh - 140px)*16/9))}
+.evo-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;color:#fff;font:500 22px Newsreader,Georgia,serif}.evo-head em{color:#C4DD82}
+.evo-x{background:none;border:0;color:#fff;font-size:24px;cursor:pointer;padding:6px 10px}
+.evo .evo-count{color:rgba(255,255,255,.8)}.evo .evo-dots button{background:rgba(255,255,255,.3)}.evo .evo-dots button.on{background:#C4DD82}
+.evo-tile{position:relative;display:block;padding:0;border:0;background:none;cursor:pointer;width:100%;text-align:left}
+.evo-tile img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid #E6E8DF}
+.evo-tile .evo-badge{position:absolute;right:12px;bottom:12px;background:rgba(35,31,32,.85);color:#fff;font:600 13px Inter,sans-serif;padding:7px 12px;border-radius:999px}
+.evo-tile:hover .evo-badge,.evo-tile:focus-visible .evo-badge{background:#4D6B1F}
+.evo h2{margin:0 0 8px;font-family:Newsreader,Georgia,serif;font-size:36px;font-weight:500}
+.evo .evo-sub{margin:0 0 24px;color:#555152;font-size:17px;line-height:1.55;max-width:760px}
+.evo-stage{position:relative;border-radius:14px;overflow:hidden;border:1px solid #E6E8DF;background:#F5F7EE;aspect-ratio:16/9;user-select:none;-webkit-user-select:none}
+.evo-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s ease;pointer-events:none;-webkit-user-drag:none}
+.evo-stage img.on{opacity:1}
+.evo-btn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(35,31,32,.72);color:#fff;font-size:22px;line-height:48px;cursor:pointer;z-index:2;transition:background .2s}
+.evo-btn:hover,.evo-btn:focus-visible{background:#4D6B1F;outline:none}
+.evo-prev{left:14px}.evo-next{right:14px}
+.evo-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;flex-wrap:wrap}
+.evo-dots{display:flex;gap:8px;flex-wrap:wrap}
+.evo-dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:#D5D9C8;cursor:pointer}
+.evo-dots button.on{background:#4D6B1F;width:26px;border-radius:6px}
+.evo-count{font-size:14px;color:#555152;font-variant-numeric:tabular-nums}
+.evo-fs{border:1px solid #D5D9C8;background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;color:#231F20;cursor:pointer}.evo-fs:hover{border-color:#4D6B1F}
+.evo-stage:fullscreen{background:#111;border:0;border-radius:0}
+@media (max-width:640px){.evo-btn{width:30px;height:30px;line-height:30px;font-size:16px;background:rgba(35,31,32,.55)}.evo-prev{left:6px}.evo-next{right:6px}.evo h2{font-size:28px!important}}
+</style>
+<div class="evo-inner"><div class="evo-head"><span>Inclusion Network <em>Leadership Toolkit</em></span><button class="evo-x" type="button" aria-label="Close">&#10005;</button></div>
+<div class="evo-stage" tabindex="0" aria-roledescription="carousel" aria-label="Inclusion Network Leadership Toolkit slides" oncontextmenu="return false">
+<img src="images/work/networks-toolkit/slide-01.jpg" alt="Leadership Toolkit slide 1: Cover: Inclusion Networks Leadership Toolkit" width="1600" height="900" loading="eager" draggable="false" class="on"><img src="images/work/networks-toolkit/slide-02.jpg" alt="Leadership Toolkit slide 2: Three-tiered structure for Inclusion Networks" width="1600" height="900" loading="eager" draggable="false"><img src="images/work/networks-toolkit/slide-03.jpg" alt="Leadership Toolkit slide 3: Inclusion Network principles" width="1600" height="900" loading="lazy" draggable="false"><img src="images/work/networks-toolkit/slide-04.jpg" alt="Leadership Toolkit slide 4: Inclusion Network maturity model" width="1600" height="900" loading="lazy" draggable="false"><img src="images/work/networks-toolkit/slide-05.jpg" alt="Leadership Toolkit slide 5: Inclusion Networks leadership value proposition" width="1600" height="900" loading="lazy" draggable="false"><img src="images/work/networks-toolkit/slide-06.jpg" alt="Leadership Toolkit slide 6: Signature cultural observances by Inclusion Network" width="1600" height="900" loading="lazy" draggable="false"><img src="images/work/networks-toolkit/slide-07.jpg" alt="Leadership Toolkit slide 7: Important Inclusion Network meetings calendar" width="1600" height="900" loading="lazy" draggable="false"><img src="images/work/networks-toolkit/slide-08.jpg" alt="Leadership Toolkit slide 8: Network roles and responsibilities" width="1600" height="900" loading="lazy" draggable="false"><img src="images/work/networks-toolkit/slide-09.jpg" alt="Leadership Toolkit slide 9: Succession planning recommendations" width="1600" height="900" loading="lazy" draggable="false"><img src="images/work/networks-toolkit/slide-10.jpg" alt="Leadership Toolkit slide 10: Working with your executive sponsor and champions" width="1600" height="900" loading="lazy" draggable="false"><img src="images/work/networks-toolkit/slide-11.jpg" alt="Leadership Toolkit slide 11: Budget planning process" width="1600" height="900" loading="lazy" draggable="false"><img src="images/work/networks-toolkit/slide-12.jpg" alt="Leadership Toolkit slide 12: Communication guidelines for Inclusion Networks" width="1600" height="900" loading="lazy" draggable="false"><img src="images/work/networks-toolkit/slide-13.jpg" alt="Leadership Toolkit slide 13: Event program overview and guidelines" width="1600" height="900" loading="lazy" draggable="false"><img src="images/work/networks-toolkit/slide-14.jpg" alt="Leadership Toolkit slide 14: Documenting your accomplishments: an example" width="1600" height="900" loading="lazy" draggable="false"><img src="images/work/networks-toolkit/slide-15.jpg" alt="Leadership Toolkit slide 15: Business impact discussion guide" width="1600" height="900" loading="lazy" draggable="false"><img src="images/work/networks-toolkit/slide-16.jpg" alt="Leadership Toolkit slide 16: Troubleshooting common Inclusion Network challenges" width="1600" height="900" loading="lazy" draggable="false">
+<button class="evo-btn evo-prev" type="button" aria-label="Previous slide">&#8249;</button>
+<button class="evo-btn evo-next" type="button" aria-label="Next slide">&#8250;</button>
+</div>
+<div class="evo-bar"><div class="evo-dots" role="tablist"><button type="button" role="tab" aria-label="Go to slide 1"></button><button type="button" role="tab" aria-label="Go to slide 2"></button><button type="button" role="tab" aria-label="Go to slide 3"></button><button type="button" role="tab" aria-label="Go to slide 4"></button><button type="button" role="tab" aria-label="Go to slide 5"></button><button type="button" role="tab" aria-label="Go to slide 6"></button><button type="button" role="tab" aria-label="Go to slide 7"></button><button type="button" role="tab" aria-label="Go to slide 8"></button><button type="button" role="tab" aria-label="Go to slide 9"></button><button type="button" role="tab" aria-label="Go to slide 10"></button><button type="button" role="tab" aria-label="Go to slide 11"></button><button type="button" role="tab" aria-label="Go to slide 12"></button><button type="button" role="tab" aria-label="Go to slide 13"></button><button type="button" role="tab" aria-label="Go to slide 14"></button><button type="button" role="tab" aria-label="Go to slide 15"></button><button type="button" role="tab" aria-label="Go to slide 16"></button></div><span style="display:flex;align-items:center;gap:14px"><span class="evo-count" aria-live="polite">1 / 16</span><button class="evo-fs" type="button">Full screen</button></span></div></div>
+<script>
+(function(){var m=document.getElementById('toolkit');if(!m)return;var s=m.querySelector('.evo-stage'),im=s.querySelectorAll('img'),d=m.querySelectorAll('.evo-dots button'),c=m.querySelector('.evo-count'),i=0,n=im.length,last=null;
+function go(k){i=(k+n)%n;im.forEach(function(e,j){e.classList.toggle('on',j===i);if(j===i||j===(i+1)%n)e.loading='eager'});d.forEach(function(e,j){e.classList.toggle('on',j===i);e.setAttribute('aria-selected',j===i)});c.textContent=(i+1)+' / '+n}
+m.querySelector('.evo-prev').onclick=function(){go(i-1)};m.querySelector('.evo-next').onclick=function(){go(i+1)};
+d.forEach(function(e,j){e.onclick=function(){go(j)}});
+m.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowRight')go(i+1);if(e.key==='Escape')close_()});
+var x=null;s.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});s.addEventListener('touchend',function(e){if(x===null)return;var dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>40)go(dx<0?i+1:i-1);x=null});
+var f=m.querySelector('.evo-fs');if(f&&s.requestFullscreen){f.onclick=function(){s.requestFullscreen()}}else if(f){f.style.display='none'}
+function open_(){last=document.activeElement;m.hidden=false;document.body.style.overflow='hidden';go(0);s.focus()}
+function close_(){if(document.fullscreenElement)document.exitFullscreen();m.hidden=true;document.body.style.overflow='';if(last)last.focus()}
+document.querySelectorAll('[data-evo-open="toolkit"]').forEach(function(b){b.onclick=open_});
+m.querySelector('.evo-x').onclick=close_;m.addEventListener('click',function(e){if(e.target===m)close_()});
+})();
 </script>
 </div>
 
