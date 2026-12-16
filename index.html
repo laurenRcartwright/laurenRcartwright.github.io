@@ -184,9 +184,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .how-tabs button i{font-style:normal;width:12px;height:12px;border-radius:50%;background:#DCDFD3;transition:background .3s,transform .3s}
 .how-tabs button.on,.how-tabs button:hover{color:var(--ink);padding-left:16px}
 .how-tabs button.on i{background:var(--lime);transform:scale(1.5)}
-.how-panel{position:relative;background:var(--tint);border-radius:24px;padding:48px;min-height:380px;overflow:hidden}
+.how-panel{position:relative;display:grid;background:var(--tint);border-radius:24px;padding:48px;min-height:380px;overflow:hidden}
 .how-panel::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:var(--lime);opacity:.5}
-.hp{position:absolute;inset:48px;opacity:0;transform:translateX(24px);transition:opacity .5s,transform .5s;pointer-events:none;z-index:1}
+.hp{grid-area:1/1;position:relative;opacity:0;transform:translateX(24px);transition:opacity .5s,transform .5s;pointer-events:none;z-index:1}
 .hp.on{opacity:1;transform:none;pointer-events:auto}
 .hp .trend{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#fff;color:var(--olive);padding:6px 12px;border-radius:999px}
 .hp h3{margin:18px 0 14px;font-family:Newsreader,Georgia,serif;font-size:34px;font-weight:500;line-height:1.15}
@@ -194,7 +194,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .hp .proof{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
 .hp .proof span{background:#fff;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:500}
 .hp .proof b{font-family:Newsreader,Georgia,serif;font-size:20px;color:var(--olive);margin-right:6px}
-@media (max-width:860px){.video-grid,.how-grid{grid-template-columns:1fr;gap:32px}.pane{padding:64px 20px 32px}.before .memo,.after .rewrite{width:44%}.before .memo{font-size:13px}.after li{font-size:13px}.after li span{display:none}.compare{min-height:700px}.pane{justify-content:flex-start}.before .memo{font-size:13px}.before .memo b{display:none}.after h3{font-size:21px}.how-panel{min-height:520px;padding:32px}.hp{inset:32px}}
+@media (max-width:860px){.video-grid,.how-grid{grid-template-columns:1fr;gap:32px}.pane{padding:64px 20px 32px}.before .memo,.after .rewrite{width:44%}.before .memo{font-size:13px}.after li{font-size:13px}.after li span{display:none}.compare{min-height:700px}.pane{justify-content:flex-start}.before .memo{font-size:13px}.before .memo b{display:none}.after h3{font-size:21px}.how-panel{min-height:380px;padding:32px}}
 
 
 /* AI Lauren chat */
