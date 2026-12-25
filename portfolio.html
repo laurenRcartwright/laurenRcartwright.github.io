@@ -313,6 +313,7 @@ document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selec
 document.querySelectorAll('.filter').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.cat==='All'?'true':'false')});show();})});
 document.querySelectorAll('.filter').forEach(function(b){b.addEventListener('click',function(){cat=b.dataset.cat;
 document.querySelectorAll('.filter').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});show();})});
+var hc={'#executive':'Executive','#storytelling':'Storytelling'}[location.hash];if(hc){var eb=document.querySelector('.filter[data-cat="'+hc+'"]');if(eb){eb.click();setTimeout(function(){document.getElementById('filter-row').scrollIntoView({block:'start'})},300)}}
 </script>
 <div class="evo" id="purpose-ceo" role="dialog" aria-modal="true" aria-label="CEO message slides" hidden>
 <style>
