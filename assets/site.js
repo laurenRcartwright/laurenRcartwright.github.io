@@ -80,7 +80,7 @@ function answer(q){const l=q.toLowerCase();let best=null,score=0;
 function ask(q){add(q.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),'me');reply(answer(q))}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&chat.classList.contains('open')){chat.classList.remove('open');document.getElementById('chatFab').focus()}});
 (projQs?[...projQs,KB.find(e=>e.q==='How can I reach you?')]:KB.slice(0,4)).forEach(e=>{const b=document.createElement('button');b.type='button';b.textContent=e.q;b.onclick=()=>ask(e.q);chips.appendChild(b)});
-document.getElementById('chatFab').onclick=()=>{chat.classList.toggle('open');if(!greeted){greeted=true;reply(projQs?"Hi, I'm AI Lauren. Ask me about this project, or anything about my work.":"Hi, I'm AI Lauren. Ask me about my work, how I approach communications or what I'm great at.")}setTimeout(()=>cin.focus(),300)};
+document.getElementById('chatFab').onclick=()=>{chat.classList.toggle('open');if(!greeted){greeted=true;reply(projQs?"Hi, I'm AI Lauren, an interactive guide with pre-written answers based on my real experience. Ask me about this project, or anything about my work.":"Hi, I'm AI Lauren, an interactive guide with pre-written answers based on my real experience. Ask me about my work, how I approach communications or what I'm great at.")}setTimeout(()=>cin.focus(),300)};
 document.getElementById('chatClose').onclick=()=>chat.classList.remove('open');
 document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();const q=cin.value.trim();if(!q)return;cin.value='';ask(q)};
 // case study stats: count up, pop in and draw a lime bar when scrolled into view

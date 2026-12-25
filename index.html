@@ -555,7 +555,7 @@ function answer(q){const l=q.toLowerCase();let best=null,score=0;
 function ask(q){add(q.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),'me');reply(answer(q))}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&chat.classList.contains('open')){chat.classList.remove('open');document.getElementById('chatFab').focus()}});
 KB.slice(0,4).forEach(e=>{const b=document.createElement('button');b.type='button';b.textContent=e.q;b.onclick=()=>ask(e.q);chips.appendChild(b)});
-document.getElementById('chatFab').onclick=()=>{chat.classList.toggle('open');if(!greeted){greeted=true;reply("Hi, I'm AI Lauren. Ask me about my work, how I approach communications or what I'm great at.")}setTimeout(()=>cin.focus(),300)};
+document.getElementById('chatFab').onclick=()=>{chat.classList.toggle('open');if(!greeted){greeted=true;reply("Hi, I'm AI Lauren, an interactive guide with pre-written answers based on my real experience. Ask me about my work, how I approach communications or what I'm great at.")}setTimeout(()=>cin.focus(),300)};
 document.getElementById('chatClose').onclick=()=>chat.classList.remove('open');
 document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();const q=cin.value.trim();if(!q)return;cin.value='';ask(q)};
 </script>
@@ -574,6 +574,6 @@ function cur(){const mid=innerHeight*0.5,box=document.querySelector('.steps').ge
  else sts.forEach(x=>{const r=x.getBoundingClientRect(),c=Math.abs(r.top+28-mid);if(c<d){d=c;best=x}});
  sts.forEach(x=>x.classList.toggle('cur',x===best))}
 addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(()=>{t=null;cur()})},{passive:true});cur()})();</script>
-<script src="assets/fab.js?v=1" defer></script>
+<script src="assets/fab.js?v=2" defer></script>
 </body>
 </html>
